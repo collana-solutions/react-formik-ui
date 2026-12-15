@@ -27,3 +27,6 @@ overrides:
   # The version microbundle asks for skips every TypeScript file with picomatch 2.3.2 or
   # later, because of the glob it uses to find them.
   "microbundle>rollup-plugin-typescript2": ^0.37.0
+  # Storybook builds with webpack 4 here, and @storybook/react creates plugins with its own
+  # webpack. A webpack 5 plugin crashes in the webpack 4 build.
+  "@storybook/react>webpack": ^4.47.0
