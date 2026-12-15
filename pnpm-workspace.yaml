@@ -1,12 +1,14 @@
 # No `packages` list: the repository root is the only package, and the one that is published.
 
 # Dependencies allowed to run install/build scripts. pnpm blocks every other one and
-# fails the install when a dependency with a build script is not listed here. The scripts
-# listed as false only print funding messages.
+# fails the install when a dependency with a build script is not listed here. The
+# core-js and nodemon scripts only print funding messages.
 allowBuilds:
   core-js: false
   core-js-pure: false
   nodemon: false
+  # The script only checks the binary that pnpm installs as an optional dependency.
+  esbuild: false
 
 # Reject package versions published less than 14 days ago (14 * 24 * 60 = 20160 minutes).
 # Mitigates supply-chain attacks by giving freshly published (potentially malicious) versions
@@ -22,3 +24,9 @@ minimumReleaseAgeStrict: true
 # afresh to a newer canary whose loader needs webpack 5. This keeps the version yarn.lock had.
 overrides:
   "@storybook/mdx1-csf": 0.0.1-canary.1.867dcd5.0
+  # The version microbundle asks for skips every TypeScript file with picomatch 2.3.2 or
+  # later, because of the glob it uses to find them.
+  "microbundle>rollup-plugin-typescript2": ^0.37.0
+  # Storybook builds with webpack 4 here, and @storybook/react creates plugins with its own
+  # webpack. A webpack 5 plugin crashes in the webpack 4 build.
+  "@storybook/react>webpack": ^4.47.0

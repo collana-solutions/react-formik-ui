@@ -7,6 +7,7 @@ import { Button } from "reactstrap/lib";
 import { NumberFormatProps } from "react-number-format";
 import { FormikWrapper, InputField } from "src";
 import { format } from "date-fns";
+import { FormikValues } from "formik";
 
 function nameOf<T>(key: keyof T): keyof T {
   return key;
@@ -67,7 +68,7 @@ describe("<InputField />", () => {
     `);
   });
 
-  function setup<T>(initialValues: T, form?: React.ReactNode) {
+  function setup<T extends FormikValues>(initialValues: T, form?: React.ReactNode) {
     const onSubmit = jest.fn();
 
     const utils = render(
