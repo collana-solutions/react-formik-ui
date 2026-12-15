@@ -1,11 +1,11 @@
-import { FormikProps, Formik, Form, FormikConfig } from "formik";
+import { FormikProps, Formik, Form, FormikConfig, FormikValues } from "formik";
 import * as React from "react";
 
 interface FormikWrapperProps<T> extends FormikConfig<T> {
   children?: ((props: FormikProps<T>) => React.ReactNode) | React.ReactNode;
 }
 
-function FormikWrapper<T>(props: FormikWrapperProps<T>) {
+function FormikWrapper<T extends FormikValues>(props: FormikWrapperProps<T>) {
   const { children, initialValues, onSubmit, ...rest } = props;
 
   function isFunction(fn: any) {
@@ -13,18 +13,22 @@ function FormikWrapper<T>(props: FormikWrapperProps<T>) {
   }
 
   function cleanInitialValus(item: T): T {
-    Object.keys(item).forEach((key) => {
+    const values: FormikValues = item;
+
+    Object.keys(values).forEach((key) => {
       // eslint-disable-next-line no-param-reassign
-      if (item[key] === undefined) item[key] = "";
+      if (values[key] === undefined) values[key] = "";
     });
 
     return item;
   }
 
   function cleanSubmitValues(item: T): T {
-    Object.keys(item).forEach((key) => {
+    const values: FormikValues = item;
+
+    Object.keys(values).forEach((key) => {
       // eslint-disable-next-line no-param-reassign
-      if (item[key] === "") delete item[key];
+      if (values[key] === "") delete values[key];
     });
 
     return item;
